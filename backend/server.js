@@ -14,26 +14,45 @@ const db = mysql.createConnection({
     database: "employeesdb"
 });
 
-db.connect();
+// Database connection
+db.connect((err) => {
+    if (err) {
+        console.error("Database connection failed:");
+        console.error(err);
+        process.exit(1);
+    }
 
-app.get("/employees", (req, res) => {
-    db.query("SELECT * FROM employees", (err, result) => {
-        if (err) throw err;
-        res.json(result);
-    });
+    console.log("MySQL Connected Successfully");
 });
 
+// Get employees
+app.get("/employees", (req, res) => {
+    db.query("SELECT * FROM employees", (err, result) => {
+      if (err) {
+          console.error(err);
+          return res.status(500).send("Database Error");
+      }
+
+      res.json(result);
+  });
+});
+
+// Add employee
 app.post("/employees", (req, res) => {
     const { name, role } = req.body;
 
     db.query(
-        "INSERT INTO employees(name,role) VALUES (?,?)",
-        [name, role],
-        (err) => {
-            if (err) throw err;
-            res.send("Employee Added");
-        }
-    );
+      "INSERT INTO employees(name, role) VALUES (?, ?)",
+      [name, role],
+      (err, result) => {
+          if (err) {
+              console.error(err);
+              return res.status(500).send("Database Error");
+          }
+
+          res.send("Employee Added Successfully");
+      }
+  );
 });
 
 app.listen(5000, () => {

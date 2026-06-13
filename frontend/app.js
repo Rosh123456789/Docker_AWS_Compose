@@ -6,7 +6,7 @@ async function loadEmployees() {
 
     const data = await res.json();
 
-    //const API = "http://PUBLIC-IP:5000"; //
+    const API = "http://13.232.106.238:5000"; 
 
     async function loadEmployees() {
 
